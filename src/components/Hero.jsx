@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiArrowDown, HiDownload } from "react-icons/hi";
 import { personal } from "../data";
-import profileImg from "../assets/Profile.jpg";
+const profileImg = "/Profile.jpg";
 
 const RESUME = "/Junaid_md_khan_FullStackDeveloper_Resume.pdf";
 

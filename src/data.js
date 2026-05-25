@@ -55,7 +55,7 @@ export const projects = [
   {
     name: "SpringSweets — Indian Sweets E-Commerce",
     tagline: "Full microservices e-commerce platform for Indian sweets with AI translation.",
-    image: "/src/assets/SpringSweets.jpg",
+    image: "/SpringSweets.jpg",
     tech: [
       "Spring Boot", "Spring Cloud", "Eureka", "Feign", "API Gateway",
       "React 19", "Vite", "MySQL", "Hibernate", "Spring Security",
@@ -74,7 +74,7 @@ export const projects = [
   {
     name: "RAG AI-Powered HR Assistant",
     tagline: "Natural language HR queries powered by RAG, Azure OpenAI GPT, and vector search.",
-    image: "/src/assets/RAG_PROJECT.jpg",
+    image: "/RAG_PROJECT.jpg",
     tech: [
       "Spring Boot", "Spring AI", "LangChain4j", "Azure OpenAI (GPT)",
       "AllMiniLM-L6-v2", "In-Memory Vector Store", "JWT", "React", "Vite",
@@ -90,7 +90,7 @@ export const projects = [
   {
     name: "Multi-Agent AI Career Platform",
     tagline: "4 specialized AI agents for career guidance with LLM-based intent routing.",
-    image: "/src/assets/MULTI_AGENT.jpg",
+    image: "/MULTI_AGENT.jpg",
     tech: [
       "Java 17", "Spring Boot 3", "LangChain4j", "Azure OpenAI (GPT)",
       "Spring Cloud Gateway", "Netflix Eureka", "MongoDB", "Spring Security",
