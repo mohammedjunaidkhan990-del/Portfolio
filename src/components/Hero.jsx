@@ -1,152 +1,121 @@
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { HiArrowDown, HiDownload } from "react-icons/hi";
-import { personal } from "../data";
-const profileImg = "/Profile.jpg";
 
+const ROLES = ["Creative", "Fullstack", "Founder", "Scholar"];
 const RESUME = "/Junaid_md_khan_FullStackDeveloper_Resume.pdf";
 
-const particles = Array.from({ length: 18 }, (_, i) => ({
-  id: i,
-  size: Math.random() * 4 + 2,
-  left: Math.random() * 100,
-  delay: Math.random() * 6,
-  duration: Math.random() * 6 + 6,
-  top: Math.random() * 100,
-}));
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
-};
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
-};
-
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const id = setInterval(() => setRoleIndex((i) => (i + 1) % ROLES.length), 2000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.fromTo(".name-reveal", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.2, delay: 0.1 });
+      tl.fromTo(".blur-in",
+        { opacity: 0, filter: "blur(10px)", y: 20 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 1, stagger: 0.1 },
+        "-=0.8"
+      );
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="Hero" className="relative min-h-screen flex items-center pt-16 px-6 overflow-hidden">
+    <section ref={sectionRef} id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
 
-      {/* Ambient background blobs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#06b6d4]/8 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[#22d3ee]/6 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Floating particles */}
-      {particles.map((p) => (
-        <motion.span
-          key={p.id}
-          className="absolute rounded-full bg-[#06b6d4] pointer-events-none"
-          style={{ width: p.size, height: p.size, left: `${p.left}%`, top: `${p.top}%` }}
-          animate={{ y: [-10, -80, -10], opacity: [0, 0.5, 0] }}
-          transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
+      {/* Background — static dark gradient since no HLS video needed */}
+      <div className="absolute inset-0 z-0">
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "radial-gradient(ellipse 80% 60% at 50% 40%, hsl(0 0% 10%) 0%, hsl(0 0% 4%) 70%)",
+          }}
         />
-      ))}
+        {/* Subtle grid */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: "linear-gradient(hsl(0 0% 96%) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 96%) 1px, transparent 1px)",
+            backgroundSize: "80px 80px",
+          }}
+        />
+        {/* Bottom fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-48" style={{ background: "linear-gradient(to top, hsl(0 0% 4%), transparent)" }} />
+      </div>
 
-      <div className="max-w-6xl mx-auto w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12 py-20">
+      {/* Content */}
+      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+        <p className="blur-in text-xs uppercase tracking-[0.3em] mb-8" style={{ color: "hsl(0 0% 53%)" }}>
+          Available for work · Bangalore, India
+        </p>
 
-        {/* Text — staggered children */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex-1 text-center md:text-left"
+        <h1
+          className="name-reveal text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tight mb-6"
+          style={{ fontFamily: "'Instrument Serif', serif", fontStyle: "italic", color: "hsl(0 0% 96%)" }}
         >
-          <motion.p variants={itemVariants} className="text-[#06b6d4] font-medium mb-2 tracking-widest text-sm uppercase">
-            Hello, I'm
-          </motion.p>
+          Mohammed<br />Junaid Khan
+        </h1>
 
-          <motion.h1 variants={itemVariants} className="gradient-text text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-3 cursor-blink">
-            {personal.name}
-          </motion.h1>
+        <p className="blur-in text-base md:text-lg mb-4" style={{ color: "hsl(0 0% 53%)" }}>
+          A{" "}
+          <span
+            key={roleIndex}
+            className="animate-role-fade-in inline-block"
+            style={{ fontFamily: "'Instrument Serif', serif", fontStyle: "italic", color: "hsl(0 0% 96%)" }}
+          >
+            {ROLES[roleIndex]}
+          </span>
+          {" "}developer based in Bangalore.
+        </p>
 
-          <motion.h2 variants={itemVariants} className="text-xl sm:text-2xl font-semibold text-[#22d3ee] mb-5">
-            {personal.title}
-          </motion.h2>
+        <p className="blur-in text-sm md:text-base max-w-md mx-auto mb-12" style={{ color: "hsl(0 0% 53%)" }}>
+          Building scalable microservices and modern web applications with Spring Boot, React, and AI integrations.
+        </p>
 
-          <motion.p variants={itemVariants} className="text-[#94a3b8] max-w-lg mx-auto md:mx-0 leading-relaxed mb-8">
-            {personal.bio}
-          </motion.p>
+        <div className="blur-in inline-flex flex-wrap gap-4 justify-center">
+          {/* See Works */}
+          <a
+            href="#work"
+            onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}
+            className="relative rounded-full text-sm px-7 py-3.5 font-medium transition-all duration-300 hover:scale-105 group gradient-border"
+            style={{ backgroundColor: "hsl(0 0% 96%)", color: "hsl(0 0% 4%)" }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "hsl(0 0% 4%)";
+              e.currentTarget.style.color = "hsl(0 0% 96%)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "hsl(0 0% 96%)";
+              e.currentTarget.style.color = "hsl(0 0% 4%)";
+            }}
+          >
+            See Works
+          </a>
 
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-3 justify-center md:justify-start">
-            {[
-              {
-                href: personal.github, icon: <FaGithub size={18} />, label: "GitHub",
-                cls: "bg-[#06b6d4] hover:bg-[#22d3ee] text-white",
-              },
-              {
-                href: personal.linkedin, icon: <FaLinkedin size={18} />, label: "LinkedIn",
-                cls: "border border-[#06b6d4] text-[#06b6d4] hover:bg-[#06b6d4]/10",
-              },
-              {
-                href: RESUME, icon: <HiDownload size={18} />, label: "Resume",
-                cls: "border border-[#94a3b8]/40 text-[#94a3b8] hover:border-[#e2e8f0] hover:text-[#e2e8f0]",
-                download: "Junaid_md_khan_FullStackDeveloper_Resume.pdf",
-              },
-            ].map(({ href, icon, label, cls, download }) => (
-              <motion.a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                download={download}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium transition-colors ${cls}`}
-              >
-                {icon} {label}
-              </motion.a>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Photo with pulse rings */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.75 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-          className="flex-shrink-0"
-        >
-          <div className="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72">
-            {/* Pulse rings */}
-            <motion.div
-              className="absolute inset-0 rounded-full border-2 border-[#06b6d4]/40"
-              animate={{ scale: [1, 1.18], opacity: [0.5, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
-            />
-            <motion.div
-              className="absolute inset-0 rounded-full border-2 border-[#06b6d4]/25"
-              animate={{ scale: [1, 1.32], opacity: [0.4, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeOut", delay: 0.5 }}
-            />
-            {/* Glow */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#06b6d4] to-[#22d3ee] blur-2xl opacity-25" />
-            {/* Rotating border */}
-            <motion.div
-              className="absolute inset-[-3px] rounded-full"
-              style={{
-                background: "conic-gradient(from 0deg, #06b6d4, #22d3ee, #67e8f9, transparent, transparent, #06b6d4)",
-              }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-            />
-            <img
-              src={profileImg}
-              alt={personal.name}
-              className="absolute inset-[3px] w-[calc(100%-6px)] h-[calc(100%-6px)] rounded-full object-cover shadow-2xl"
-            />
-          </div>
-        </motion.div>
+          {/* Reach out */}
+          <a
+            href="mailto:Junaidkhan91020@gmail.com"
+            className="relative rounded-full text-sm px-7 py-3.5 font-medium transition-all duration-300 hover:scale-105 gradient-border"
+            style={{ border: "2px solid hsl(0 0% 12%)", backgroundColor: "hsl(0 0% 4%)", color: "hsl(0 0% 96%)" }}
+          >
+            Reach out ↗
+          </a>
+        </div>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[#06b6d4] opacity-60"
-      >
-        <HiArrowDown size={22} />
-      </motion.div>
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+        <span className="text-xs uppercase tracking-[0.2em]" style={{ color: "hsl(0 0% 53%)" }}>Scroll</span>
+        <div className="relative w-px h-10 overflow-hidden" style={{ backgroundColor: "hsl(0 0% 12%)" }}>
+          <div className="absolute inset-x-0 h-4 accent-gradient animate-scroll-down" />
+        </div>
+      </div>
     </section>
   );
 }
